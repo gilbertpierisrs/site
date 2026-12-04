@@ -32,6 +32,12 @@ jobs:
         with:
           path: .
 
+      # deploy-pages looks the artifact up once, and a just-uploaded artifact can take
+      # up to about a minute to appear in that lookup (actions/deploy-pages#451).
+      # Remove this wait once the fix (actions/deploy-pages#455) is released.
+      - name: Wait for artifact to be listed
+        run: sleep 60
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
